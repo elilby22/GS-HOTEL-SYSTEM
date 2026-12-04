@@ -1,0 +1,16 @@
+# build output
+out/
+target/
+sources.txt
+*.class
+# private settings (each person has their own MySQL password)
+db.properties
+# IDE
+.idea/
+.vscode/
+*.iml
+# OS
+.DS_Store
+Thumbs.db
+build/
+dist/

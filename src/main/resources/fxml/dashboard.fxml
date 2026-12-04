@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.grandstay.controller.DashboardController" fx:id="rootPane" styleClass="dash-root">
+
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" alignment="TOP_LEFT" spacing="4" prefWidth="240" minWidth="240" maxWidth="240"/>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="clear-scroll">
+            <VBox spacing="24" styleClass="content">
+                <padding><Insets left="36" right="36" bottom="36"/></padding>
+
+                <!-- Header -->
+                <HBox alignment="CENTER" spacing="14" styleClass="header" minHeight="84">
+                    <VBox spacing="2">
+                        <Label fx:id="welcome" styleClass="welcome"/>
+                        <Label fx:id="dateLabel" styleClass="muted"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="search-box" prefWidth="260">
+                        <Label fx:id="searchIcon"/>
+                        <TextField promptText="%dash.search" styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Button fx:id="langBtn" onAction="#onToggleLang" styleClass="lang-btn"/>
+                    <StackPane fx:id="bellBox" styleClass="icon-box">
+                        <Circle fx:id="notifDot" radius="4" styleClass="notif-dot" StackPane.alignment="TOP_RIGHT">
+                            <StackPane.margin><Insets top="8" right="9"/></StackPane.margin>
+                        </Circle>
+                    </StackPane>
+                    <StackPane styleClass="avatar"><Label fx:id="avatarText" styleClass="avatar-text"/></StackPane>
+                    <VBox>
+                        <Label fx:id="userName" styleClass="user-name"/>
+                        <Label fx:id="userRole" styleClass="muted"/>
+                    </VBox>
+                    <Button fx:id="logoutBtn" text="%dash.logout" onAction="#onLogout" styleClass="outline-btn"/>
+                </HBox>
+
+                <!-- Statistics -->
+                <HBox fx:id="statsRow" spacing="12"/>
+
+                <!-- Department cards (main focus) -->
+                <VBox spacing="16">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label fx:id="sectionTitle" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="toast" styleClass="toast" opacity="0"/>
+                    </HBox>
+                    <GridPane fx:id="grid" hgap="20" vgap="20"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
