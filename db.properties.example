@@ -1,4 +1,4 @@
 # Copy this file to  db.properties  and put YOUR MySQL user/password. db.properties is NOT uploaded to GitHub.
 url=jdbc:mysql://localhost:3306/GrandStay?connectTimeout=3000&useUnicode=true&characterEncoding=UTF-8
 user=root
-password=Borg El Arab Technological University
+password=

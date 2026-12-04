@@ -1,16 +1,20 @@
-# build output
+# build output - rebuilt by run.bat, never belongs in the repository
 out/
+build/
+dist/
 target/
-sources.txt
 *.class
-# private settings (each person has their own MySQL password)
+sources.txt
+
+# private settings and secrets (each person has their own MySQL password)
 db.properties
-# IDE
+*.log
+GrandStay-Error.txt
+
+# editor and OS noise
 .idea/
 .vscode/
 *.iml
-# OS
 .DS_Store
 Thumbs.db
-build/
-dist/
+desktop.ini
